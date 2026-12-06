@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story - For You</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Audio Player (Hidden) -->
+    <audio id="bg-music" loop>
+        <source src="music/love-song.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <button id="music-toggle" class="glass-btn">🎵 Play Music</button>
+
+    <!-- Canvas for Three.js 3D Heart -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- Canvas for Fireworks -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Main Content Container -->
+    <main id="app">
+        <!-- Scene 1: Opening (Typewriter) -->
+        <section id="scene-opening" class="scene active">
+            <div class="stars"></div>
+            <div class="floating-hearts">
+                <span>💞</span>
+                <span>💖</span>
+                <span>💗</span>
+                <span>❤️</span>
+                <span>💝</span>
+                <span>💘</span>
+                <span>💖</span>
+                <span>💗</span>
+                <span>❤️</span>
+                <span>💝</span>
+                <span>💘</span>
+                <span>💖</span>
+                <span>💗</span>
+                <span>❤️</span>
+                <span>💝</span>
+                <span>💘</span>
+                <span>💞</span>
+            </div>
+            <div class="opening-content">
+                <img src="images/panda.png" id="opening-panda" alt="panda-letter">
+
+                <h1 class="opening-title">
+                    A Secret Letter
+                </h1>
+
+                <p id="typewriter-text"></p>
+                <button id="start-journey-btn" class="glass-btn hidden">
+                    Tap for Next💖
+                </button>
+            </div>
+        </section>
+
+        <!-- Scene 2: Ghibli & 3D Heart -->
+        <section id="scene-ghibli" class="scene">
+            <div class="ghibli-background">
+                <div class="fireflies"></div>
+                <div class="petals"></div>
+            </div>
+            <div class="heart-instruction">
+                <p>Tap the crystal heart...</p>
+            </div>
+        </section>
+
+        <!-- Scene 3 : Little Moments -->
+
+        <section id="scene-gallery" class="scene">
+            <div class="moment active" id="moment1">
+                <div class="speech">
+                    <p id="text1"></p>
+                </div>
+                <img src="images/panda.png" class="moment-panda">
+            </div>
+
+            <div class="moment" id="moment2">
+                <div class="speech">
+                    <p id="text2"></p>
+                </div>
+                <img src="images/panda-heart.png" class="moment-panda">
+            </div>
+
+            <div class="moment" id="moment3">
+                <div class="speech">
+                    <p id="text3"></p>
+                </div>
+                <img src="images/panda-rose.png" class="moment-panda">
+            </div>
+
+            <button id="next-to-apology" class="glass-btn hidden">
+                There's Somthing I Need To Tell You..<br>
+                Tap Here...💖
+            </button>
+        </section>
+
+        <!-- Scene 4: Proposal Letter -->
+        <section id="scene-proposal" class="scene scrollable">
+            <div class="romantic-bg"></div>
+            <div class="letter-container">
+                <img src="images/panda.png" alt="Cute Panda" class="panda-letter">
+
+                <div class="glass-letter">
+
+                    <h2 class="script-font">
+                        💌 A Letter From My Heart
+                    </h2>
+
+                    <p id="love-letter">
+                        Hey My Love ❤️
+                    </p>
+
+                </div>
+            </div>
+            <div class="button-container">
+                <button id="next-to-finale" class="glass-btn float-btn">
+                    Tap For Next...💌
+                </button>
+            </div>
+        </section>
+
+        <!-- Scene 5 -->
+        <section id="scene-finale" class="scene">
+            <div class="finale-wrapper">
+                <img src="images/forever.png" class="forever-couple" alt="Forever">
+                <h1 class="script-font final-question">
+                    Will you be My Forever💜...?
+                </h1>
+                <div class="final-buttons">
+                    <button id="btn-forever" class="glass-btn">
+                        Forever
+                    </button>
+                    <button id="btn-never" class="glass-btn">
+                        Never
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scene 6: Success Page -->
+        <section id="scene-success" class="scene">
+            <div id="love-rain"></div>
+            <canvas id="fireworks-canvas"></canvas>
+            <div class="success-content">
+                <h1 class="script-font text-glow" style="font-size: 4rem;">I knew you would click forever for me!</h1>
+                <p class="love-note" style="color: white; font-size: 2rem; margin-top: 20px;">
+                    I love you! ❤️
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <!-- Three.js for 3D elements -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <!-- GSAP for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <!-- Canvas Confetti for Fireworks -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>

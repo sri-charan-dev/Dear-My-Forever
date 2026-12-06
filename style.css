@@ -1,0 +1,646 @@
+/* --- Variables & Reset --- */
+:root {
+    --bg-dark: #050505;
+    --text-light: #fdfdfd;
+    --accent-red: #ff3366;
+    --accent-pink: #ff99cc;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: 'Inter', sans-serif;
+    overflow: hidden; /* Prevent default scrolling, handle per scene */
+}
+
+/* --- Typography --- */
+.script-font {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: var(--accent-pink);
+    margin-bottom: 1rem;
+}
+
+.text-glow {
+    text-shadow: 0 0 10px rgba(255, 51, 102, 0.8), 0 0 20px rgba(255, 51, 102, 0.4);
+}
+
+/* --- Canvases --- */
+#three-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none; /* Only enable when in heart scene */
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#fireworks-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* --- UI Controls --- */
+#music-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.glass-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: white;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    outline: none;
+}
+
+.glass-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 15px rgba(255, 51, 102, 0.5);
+    transform: translateY(-2px);
+}
+
+.float-btn {
+    display: block;
+    margin: 40px auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Scenes General --- */
+#app {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    z-index: 5;
+}
+
+.scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.5s ease;
+}
+
+.scene.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.scene.scrollable {
+    overflow-y: auto;
+    justify-content: flex-start;
+    padding: 50px 20px;
+}
+
+/* --- Scene 1: Opening --- */
+#scene-opening {
+    background: radial-gradient(circle at center, #111, #000);
+}
+
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: transparent url('data:image/svg+xml;utf8,<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="1" fill="white" opacity="0.8"/><circle cx="150" cy="50" r="1.5" fill="white" opacity="0.5"/><circle cx="80" cy="180" r="1" fill="white" opacity="0.7"/><circle cx="190" cy="120" r="0.5" fill="white" opacity="0.9"/></svg>') repeat;
+    animation: twinkle 5s infinite alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* ---------- Scene 1 ---------- */
+
+.opening-content{
+position:relative;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+#opening-panda{
+
+width: 260px;
+}
+#opening-panda{
+    width: 480px;
+    margin-bottom: 20px;
+    animation:pandaFloat 3s ease-in-out infinite;
+    filter:drop-shadow(0 0 35px rgba(255,120,180,.5));
+}
+
+@keyframes pandaFloat{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+}
+
+.opening-title{
+font-family:'Dancing Script',cursive;
+font-size:4rem;
+color:#ff99cc;
+margin-bottom:10px;
+text-shadow:0 0 15px #ff5fa2;
+}
+
+#typewriter-text{
+font-size:1.4rem;
+line-height:1.5;
+max-width:650px;
+margin-top: 10px;
+margin-bottom:  15px;
+color:white;
+}
+
+/* --- Scene 2: Ghibli & Heart --- */
+#scene-ghibli {
+    background: transparent;
+}
+
+.heart-instruction {
+    position: absolute;
+    bottom: 10%;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.7);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+
+/* --- Scene 3: Little Moments --- */
+#scene-gallery{
+    background:linear-gradient(135deg,#0a0a0a,#1a0b12);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+}
+.moment{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+width:100%;
+opacity:0;
+}
+.moment.active{
+    opacity:1;
+}
+.moment-panda{
+    width:380px;
+    margin-top:25px;
+    filter:drop-shadow(0 0 35px rgba(255,120,180,.5));
+}
+.speech{
+width:420px;
+min-height:130px;
+background:white;
+border-radius:30px;
+padding:25px;
+margin-bottom:30px;
+box-shadow:0 20px 40px rgba(0,0,0,.35);
+position:relative;
+}
+/* Speech Bubble Tail */
+.speech::after{
+    content:"";
+    position:absolute;
+    bottom:-15px;
+    left:50%;
+    transform:translateX(-50%) rotate(45deg);
+    width:28px;
+    height:28px;
+    background:white;
+}
+.speech p{
+    font-family:'Dancing Script',cursive;
+    font-size:2.2rem;
+    text-align:center;
+    line-height:1.6;
+    color:#444;
+    white-space:pre-line;
+}
+
+/* --- Scene 4: Proposal Letter --- */
+#scene-proposal {
+    background: radial-gradient(circle at center, #2a0815, #000);
+}
+
+.glass-letter {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 750px;
+    width: 90%;
+    text-align: center;
+    line-height: 1.8;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    box-shadow: var(--glass-shadow);
+}
+.glass-letter{
+animation:floatLetter 4s ease-in-out infinite;
+}
+@keyframes floatLetter{
+0%{
+transform:translateY(0px);}
+50%{
+transform:translateY(-8px);}
+100%{
+transform:translateY(0px);}
+}
+
+.letter-bg{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at top,
+#47204a,
+#170515,
+#000);
+z-index:-1;
+}
+
+#love-letter{
+font-size:1.2rem;
+line-height:2;
+white-space:pre-line;
+text-align:center;
+font-family:'Playfair Display',serif;
+margin-top:20px;
+}
+
+.glass-letter p {
+    margin-bottom: 20px;
+}
+/* Panda + Letter Layout */
+.letter-container{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:60px;
+width: 100%;
+max-width: 1400px;
+margin:40px auto 0;
+padding: 0 40px;
+}
+
+.panda-letter{
+width:550px;
+height:auto;
+flex-shrink: 0;
+animation:pandaFloat 3s ease-in-out infinite;
+filter:drop-shadow(0 0 20px rgba(255,100,180,.4));
+transform:rotate(-4deg);
+}
+@keyframes pandaFloat{
+0%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(-12px);
+}
+100%{
+transform:translateY(0px);
+}
+}
+
+/* --- Scene 6: Success --- */
+#scene-success {
+    background: radial-gradient(circle at center, #2a0815, #000);
+    text-align: center;
+}
+
+.success-content {
+    background: rgba(10, 0, 5, 0.6);
+    border: 1px solid rgba(255, 51, 102, 0.3);
+    padding: 60px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255, 51, 102, 0.2), inset 0 0 20px rgba(255, 51, 102, 0.1);
+    max-width: 800px;
+    width: 90%;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .script-font { font-size: 2.2rem; }
+    .glass-letter { padding: 25px; margin: 0 15px; font-size: 1rem; }
+    .glowing-book { padding: 30px 20px; }
+    .promise-list li { font-size: 1rem; padding-left: 10px; }
+}
+/* Floating Hearts */
+
+.floating-hearts{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+.floating-hearts span{
+position:absolute;
+font-size:20px;
+color:#ff9acb;
+opacity:.15;
+animation:heartTwinkle 4s infinite ease-in-out;
+text-shadow:0 0 10px hotpink;
+}
+
+/* Random Positions */
+.floating-hearts span:nth-child(1){top:8%;left:12%;animation-delay:0s;}
+.floating-hearts span:nth-child(2){top:18%;left:82%;animation-delay:1s;}
+.floating-hearts span:nth-child(3){top:32%;left:20%;animation-delay:2s;}
+.floating-hearts span:nth-child(4){top:65%;left:15%;animation-delay:3s;}
+.floating-hearts span:nth-child(5){top:80%;left:75%;animation-delay:1.5s;}
+.floating-hearts span:nth-child(6){top:45%;left:88%;animation-delay:2.5s;}
+.floating-hearts span:nth-child(7){top:22%;left:48%;animation-delay:4s;}
+.floating-hearts span:nth-child(8){top:75%;left:55%;animation-delay:5s;}
+.floating-hearts span:nth-child(9){top:55%;left:35%;animation-delay:2s;}
+.floating-hearts span:nth-child(10){top:12%;left:60%;animation-delay:3.5s;}
+.floating-hearts span:nth-child(11){top:88%;left:25%;animation-delay:1.8s;}
+.floating-hearts span:nth-child(12){top:38%;left:72%;animation-delay:4.5s;}
+
+@keyframes heartTwinkle{
+0%{
+opacity:.1;
+transform:scale(.8);
+}
+50%{
+opacity:.8;
+transform:scale(1.3);
+}
+100%{
+opacity:.1;
+transform:scale(.8);
+}
+}
+
+.button-container{
+display:flex;
+justify-content:center;
+margin-top:35px;
+width:100%;
+}
+/* =========================================
+   SCENE 5 — FINALE
+========================================= */
+#scene-finale {
+    background:
+        radial-gradient(
+            circle at center,
+            #300018 0%,
+            #12000a 45%,
+            #000 100%
+        );
+    overflow: hidden;
+}
+
+/* Main wrapper */
+.finale-wrapper {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    transform:translateY(-20px);
+}
+/* Couple */
+.forever-couple {
+    width: 400px;
+    margin-bottom:-85px;
+    filter:
+        drop-shadow(0 0 25px rgba(255, 80, 170, .45))
+        drop-shadow(0 0 60px rgba(255, 0, 120, .15));
+    animation:
+        coupleBreathe 4s ease-in-out infinite;
+    
+}
+@keyframes coupleBreathe {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-8px) scale(1.025);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+/* Question */
+
+.final-question {
+    margin: 0;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.4rem;
+    color: #ff9acb;
+    text-align: center;
+    text-shadow:
+        0 0 12px hotpink,
+        0 0 25px rgba(255, 20, 147, .7);
+    z-index: 5;
+     transform: translateY(-100px);
+}
+
+/* Buttons */
+
+.final-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    z-index: 5;
+    margin-top: -2px;
+}
+
+
+.final-buttons .glass-btn {
+    width: 145px;
+    height: 52px;
+    font-size: 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition:
+        transform .35s ease,
+        box-shadow .3s ease;
+}
+
+
+/* =========================================
+   LOVE RAIN
+========================================= */
+
+#love-rain {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 999;
+}
+
+
+.love-particle {
+
+    position: absolute;
+
+    top: -60px;
+
+    animation:
+        loveFall 4s linear forwards;
+
+    filter:
+        drop-shadow(0 0 8px rgba(255, 80, 180, .7));
+}
+
+
+@keyframes loveFall {
+
+    0% {
+
+        transform:
+            translateY(-60px)
+            rotate(0deg)
+            scale(.6);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+
+        transform:
+            translateY(110vh)
+            rotate(540deg)
+            scale(1.1);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   DARK ROMANTIC TRANSITION
+========================================= */
+
+.final-transition {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle,
+            #5a0034,
+            #18000d 50%,
+            #000 100%
+        );
+    opacity: 0;
+    z-index: 5000;
+    pointer-events: none;
+}
+/* =========================================
+   SUCCESS
+========================================= */
+
+#scene-success {
+    background:
+        radial-gradient(
+            circle at center,
+            #3b001f,
+            #12000b,
+            #000
+        );
+    text-align: center;
+    overflow: hidden;
+}
+.success-content {
+    position: relative;
+    z-index: 10;
+    background:
+        rgba(15, 0, 10, .72);
+    border:
+        1px solid rgba(255, 100, 180, .35);
+    padding: 50px;
+    border-radius: 25px;
+    box-shadow:
+        0 0 30px rgba(255, 50, 150, .25),
+        inset 0 0 25px rgba(255, 50, 150, .08);
+    max-width: 800px;
+    width: 85%;
+}
